@@ -1,0 +1,43 @@
+{
+  "translator_commit": "730174abc5ac37845bb20fa48f70611a7efe4cf3",
+  "translator_tree_sha256": "0831938925956b95d0270d673a9a4d23365b0ebb59c9eaec9c4e26c070bca207",
+  "scores": "834ea02b15653583ebf9b0c7340ab59116a6f196d239ac4300e1221b214542b8",
+  "neural_db": "86bde950607accf308a1dcc9861449491a5ccb4aa9a5071c43bb5f98d6d72c24",
+  "cosine_db": "e8be1e0279a8d2597defbb067d40de44744b69cddaa0d7f1f5764c7ae24aa715",
+  "nli_dev_lock": "20da830c56b98f081efc8e21d4ad697bbfbcefd18d892a9d103d0959c2e86684",
+  "nli_dev": {
+    "snli": {
+      "id_gold": "28affcf486ca00a31e98ab84570fd58a7de368bb24d49c55dca954daf20be324",
+      "confusions": "f9471259b8cd59ce9324f40dc57ebc86bf06285064184b988e46f0061382bd77",
+      "predictions": "ce4e99764f7b7f539b68351ab677a1051e05eec41965d08bc65491b899dd6099",
+      "thresholds": [0.75, 0.60]
+    },
+    "mnli": {
+      "id_gold": "2c214b7afe1a6ec93362266914f24ba990b67a866530b7705d9fe8f2ae85530b",
+      "confusions": "df74f86c502edfca4b5cb036ed50fe1c078d7ee2d82ed8780111241d0ee2a105",
+      "predictions": "b4dcc191605756b7ac8c8381483186e25c8adefede4516d5ada4f2d819f56ff8",
+      "thresholds": [0.65, 0.95]
+    },
+    "sick": {
+      "id_gold": "f2d12370bdc391ec339b84d52f0d4ba5678e6ef5414d8f926531edc6a2b45500",
+      "confusions": "6aa67c373ea8f70d52654964a18ca3e881866449feb1a72368a15f11c26db9d6",
+      "predictions": "ee1d1871c31d9914a0f7d0aa871acf36eff7576d1b5c23cbada1aaf769993dba",
+      "thresholds": [0.85, 1.00]
+    }
+  },
+  "inputs": {
+    "anli-dev.json.gz": "9db2fd7f296f9156a391b9e5f1b9332fea7b94e93d3bb46183c8b032e6d11ee5",
+    "anli-test.json.gz": "94eb2323ed448b1281a9ddef296e0dd3b01a1652b178ca95f40620a0d24da4b8",
+    "arct-dev.json.gz": "0d4d46e96e4aed00f3b7ec78c2ee28b8dd80d243fcce724348d1c64cad004d52",
+    "arct-test.json.gz": "f922e3864c800bcb7a058db2df6ddd9abb126820b6ceb0fdb05ab0fce1e4dc54",
+    "mnli-dev.json.gz": "688bfd8d7c38d3ef990aa53547636e281d2211247973293b5ec45bcbd580bc6b",
+    "mnlim-test.json.gz": "2a207af9fb771de8483f680b2d39e20a978e2199b6823468667b88758f892139",
+    "mnlimm-test.json.gz": "c12bddd5d2be8c724bcccf6a81295efd64da00944fa6b58f21fc60680867ab3d",
+    "nli-dev-scores.json.gz": "72fdbf4bd2b764a4781da9265c1554db6e96f02023400e3c1608ad7fdb9bd5c7",
+    "reference.json": "06e9288f4297fc777b1bd6ee9673ed07c816fb672887875bceae991a88ef3aa2",
+    "sick-dev.json.gz": "5cd3bc5bb4b9bd1753a82f69ef8f8b30a34b553c753bd937a8e9a0c4d73bb8f5",
+    "sick-test.json.gz": "f6d762a6abd03ceb3403047fbf380a254d990f672fa6514ae26d9963a3b53b6f",
+    "snli-dev.json.gz": "34c1f3394ba6ec0ae34d148eeeac44091becb0eb2bf98a3f32ac3b462dada43c",
+    "snli-test.json.gz": "64bf4facd436626aafc989d305a260a3323cab03be153435d34b8831dccc4346"
+  }
+}

@@ -1,0 +1,50 @@
+# Error-conditioned representation/action audit, revision 20260911-r1
+
+Annotate every unmatched target in each supplied example. See its premise and
+hypothesis, raw AMRs, complete fixed formulae, emitted atoms and legal actions.
+Do not use the benchmark gold label, predicted label, model-selected actions,
+previous annotations or model scores. The cohort consists of errors; this fact
+is known, but it must not dictate the semantic annotation or the needed answer.
+
+Judge E(source) when the positive source proposition alone entails the positive
+target, C(source) when it entails target negation, and no-link when no single
+legal source provides either relation. List every acceptable action, not one
+preferred witness. Original context may resolve reference, event identity and
+scope but cannot silently provide omitted content to a single source atom.
+Outer formula NOT does not reverse local E/C; verbalized negation remains.
+
+Assess coverage separately from mere wording fluency:
+- one_source_expressible: at least one justified legal single-source action,
+  including ordinary no-link;
+- multi_source_required: no source works alone, but named source atoms jointly
+  support/refute the target under a shared, licensed interpretation. Name the
+  sources and explain the composition; do not combine mutually alternative OR
+  branches, incompatible scopes or nonasserted content as actual facts;
+- representation_inadequate: identify a concrete omission, role/sense change,
+  scope or formula defect that materially changes the intended proposition.
+  Cite the displayed sentence and AMR/formula/atom evidence. Awkward language
+  alone is not enough. Preserve additional overlapping issue flags;
+- ambiguous_unjudgeable: unresolved sentence meaning or reference prevents a
+  defensible judgement. Do not force an answer from knowing this is an error.
+
+For every target return group_id, expressibility, all acceptable_choice_indices
+(nonempty only for one_source_expressible), concise rationale, confidence,
+representation_note, multi_source_support_ids and overlapping_issue_flags.
+Do not invent new atoms/actions or change the formula. Report omissions with no
+corresponding target in an additional example-level note. An observed defect
+does not by itself prove that it caused the final prediction error.
+
+Do NOT assign recoverable/unrecoverable labels yourself. After annotations are
+locked, the unchanged decoder examines acceptable-action combinations. Only a
+gold witness proves recoverability; only a complete negative check proves
+unrecoverability. A budget limit or Hamming-one failure means undetermined.
+Recoverable plus a semantically unacceptable model action can support a link-
+selection diagnosis. A wrong prediction whose chosen actions are all acceptable
+must not automatically be called a link-selection error.
+
+The fixed sample is 2,000 v2 seed-2026 valid, non-exact-only errors: 500 per
+public split. Sampling is proportional to (gold label, unmatched-target count)
+strata. The sampler accesses gold/predictions; the semantic annotation view
+does not. These are error-conditioned diagnostics, not whole-test accuracy,
+unique causal explanations or a representation upper bound. Human review is
+separate from this assistant first pass.

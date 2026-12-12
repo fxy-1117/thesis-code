@@ -1,0 +1,11 @@
+{
+  "aaai_zip_sha256": "15cfdc81208f5c177214cf049ed7902128dd5bc767e6a2b884abb1f5e6d80df9",
+  "audit_manifest_sha256": "5bdcfc73b0185e868f5ac2389624739859e2fa5f53ff787d71201509ed00dbfd",
+  "aaai_sources": {
+    "AAAI_code/core/solver.py": "6d1d017258f81422304fea23cf98aace43e12e0224cc6af36c84efa7324d4640",
+    "AAAI_code/experiment/shared/state.py": "ebc908fc8a528a63650ba1668c6e0a325b404488bb5dd7d19196e9aaee450c11"
+  },
+  "data_manifest_sha256": "5b476c458d99c6067c7677b1c18c874c725f7d020de74d754d8c74bd0d967177",
+  "definition42_scores_sha256": "6092f21bf8c12b742ad9bab3ac1aa880ad83f127866a3af147896b7aa42e86b5",
+  "hard_scores_sha256": "de676741a223b1709f53a112d61a97f5779eab84dea92a02df04d1f7f928abaf"
+}

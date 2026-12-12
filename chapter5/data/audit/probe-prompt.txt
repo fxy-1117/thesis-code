@@ -1,0 +1,54 @@
+# Blind semantic review of emitted atom pairs
+
+Judge the directed relation from source to target using only their actual
+verbalizations and explicitly provided alignment conditions. Do not inspect
+parent sentences, AMR, formulae, proposed class/family, dataset, quota progress,
+old annotations, sentence gold or any model output. Never repair an atom from
+its parent sentence or assume an unexpressed attribute or argument.
+
+Ent: source entails target. Con: incompatible under the stated conditions.
+Neu: neither. Reject invalid provenance/construction; ambiguous means a material
+reading cannot be resolved from the allowed inputs. Awkward but interpretable
+grammar alone is not rejection. Preserve roles, names, quantities, verbalized
+negation, modality and direction. Outer formula polarity is not an atom relation.
+Two different activities/objects are not automatically incompatible. Different
+colors require a coherent single-color reading; different numbers require an
+exact reading of the same set/slot. Conditions are not evidence that a label
+already holds. Check whether the words actually express the specified slot.
+An event argument may be dropped only if the target's predicate, sense, roles
+and restrictions survive; do not assume all longer atoms entail shorter ones.
+WordNet or lexical retrieval, if any, is not an annotation authority.
+
+Return candidate_id, relation (ent/con/neu/ambiguous/rejected), semantic_family,
+confidence (high/medium/low), concrete rationale, and alignment_concern.
+Choose the family by the actual semantic reason, not surface length alone:
+
+Ent families:
+- argument_projection: same event loses an argument/adjunct, no other inference.
+- modifier_generalization: removal/generalization of an entity/property modifier.
+- nominal_entailment: noun/category inclusion, preserving the rest of the claim.
+- event_entailment: a more specific action/state entails a broader action/state.
+- paraphrase: semantically equivalent lexical, morphological or syntactic form.
+
+Con families:
+- color; exact_quantity; clock_time; posture; spatial_direction;
+  property_state; event_opposition; attitude_preference; permission_decision;
+  relational_opposition; verbalized_negation.
+Use clock_time for hour/minute/date-slot conflicts; exact_quantity for other
+exact numerical and quantifier oppositions. Avoid splitting one family simply
+because its entity, number, adjective or predicate changes.
+
+Neu families (choose the principal reason):
+- unrelated: different content with no substantive shared semantic claim.
+- additional_content: target adds a claim not supplied by source.
+- role_entity_mismatch: participant identity or role arrangement differs without
+  establishing incompatibility.
+- event_mismatch: events differ without known entailment or incompatibility.
+- modifier_mismatch: attributes differ but may coexist or lack common scope.
+- quantity_compatible: numbers/comparisons need not conflict under actual words.
+- reverse_entailment: target would entail source, but not source to target.
+- scope_mismatch: negation/modality/scope blocks entailment without proving Con.
+
+Use semantic_family=unresolved for ambiguous/rejected. Keep all reclassifications
+and rejects. Never change standards or family to fill a quota. These are
+assistant first-pass judgements, not completed human review.

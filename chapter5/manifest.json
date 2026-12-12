@@ -1,0 +1,19 @@
+{
+  "anonymous_commit": "781b0d500ebd12c6304a674a222773c6510c9ec3",
+  "archive_sha256": "f20b0862513608a7d14fc5b67a8bff01aab8d8704b806db353f4f95e042ea52f",
+  "heldout_contract_sha256": "ac617f7bf36ded700c4b9e4408888a5f9511b1e6e2dbda5a7b01305a194d930d",
+  "diagnostic_manifest_sha256": "1cb4df50608f46438fa40baeb98a8236b10dd1da6f0a950d48625f3220d1875e",
+  "heldout_summary_sha256": "14e750e1e4aa25ab3774b4c739d8faee3e3efdb833ad0f08253941a78fae6dc2",
+  "input_manifest_sha256": "952134fdf71de818233f6462b68a210f148fffccdbed3f3aeb190c30c923abcd",
+  "reference_sha256": "ff58c8b3dee912f6338102d4d0d052cbbc06d75f881677809d114a768a55408c",
+  "sources": {
+    "linker/model.py": "844ac34b05317cbaf26dc7873571889de21052e36c54127d99ada5be89a46c55",
+    "linker/sat.py": "abbdbf13982b35c19e0f7216122c86c9dba5f714430f56e074fab52361dacd5f",
+    "linker/representation.py": "c9241e932cb6090bc5a59ea0b33d5bd0840015085f81637f6891a072060faac6",
+    "linker/labels.py": "ee4fec0aa3a439ff50344078dc02de9eadf78497c7bc939dff94f5553cb1fc55",
+    "linker/metrics.py": "2e793c998b4a6c2806fe0adadad50303d706dc5cce7a0db0d17d5dfeb386bf43",
+    "linker/train_direct.py": "ecbdbc824d46874e7cb33b7f884dc71d1d5424d09ea7abbd963b8b10caa9dc54",
+    "linker/data_evaluation.py": "53050dab6e19c556e44faa71b1870080cacebb5dabf7bfc34fd6df74f06501ab",
+    "linker/evaluate.py": "f5d312752388b6c9ea74d2645d2ab2b21b7ad33890c1aa7ee5b46ac438b910c8"
+  }
+}

@@ -1,0 +1,3 @@
+penman==1.2.2
+python-sat==0.1.8.dev9
+sympy==1.12

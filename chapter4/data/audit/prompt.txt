@@ -1,0 +1,24 @@
+You are conducting a validity audit of derived pairwise examples. For each
+item, use only the displayed task context or source and Candidates A and B.
+Do not consult gold labels, adjudication keys, model predictions, or solver
+outputs, and do not replace examples after review.
+
+For CDED, determine whether each candidate provides evidence supporting the
+displayed claim. For iDebate and AAE2, determine whether the displayed source
+supports each candidate claim.
+
+Assign supported_candidate as exactly one of:
+A ? only Candidate A is supported;
+B ? only Candidate B is supported;
+both ? both are plausibly supported;
+neither ? neither is supported;
+unclear ? the displayed text does not permit a clear judgment.
+
+Also assign confidence as high, medium, or low, and give one concise sentence
+explaining the judgment.
+
+For AAE2 only, assign opposite_stance_contrast as exactly one of:
+meaningful_contrast;
+topic_related_not_contrast;
+unrelated;
+unclear.

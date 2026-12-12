@@ -1,0 +1,5 @@
+* text=auto eol=lf
+chapter3/amr_translator/resources/propbank/* -text
+# Preserve the original bytes for the Chapter 4 data checksums.
+chapter4/data/**/*.csv -text
+*.gz -text

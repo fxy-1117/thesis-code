@@ -1,0 +1,124 @@
+{
+  "schema": "pwal-manual-validity-audit-v1",
+  "status": "PASS",
+  "scope": {
+    "total_items": 200,
+    "strict_blind_items": 197,
+    "datasets": {
+      "cded": 50,
+      "idebate": 50,
+      "aae2": 100
+    }
+  },
+  "selection": {
+    "seed": 2026,
+    "method": "deterministic proportional stratification with cluster-aware coverage",
+    "datasets": {
+      "cded": {
+        "target": 50,
+        "cluster_field": "topic_id",
+        "selected_clusters": 36
+      },
+      "idebate": {
+        "target": 50,
+        "cluster_field": "debate_id",
+        "selected_clusters": 47
+      },
+      "aae2": {
+        "target": 100,
+        "cluster_field": "essay_id",
+        "selected_clusters": 92
+      }
+    }
+  },
+  "review": {
+    "ai_model": "OpenAI GPT-5.6-SOL with maximum reasoning effort",
+    "process": "AI first pass followed by author review of all items",
+    "author_verified_items": 200,
+    "label_changes_after_author_review": 0,
+    "independent_multi_annotator_study": false,
+    "used_to_modify_examples_or_tune_models": false
+  },
+  "summary_all_items": {
+    "cded": {
+      "n": 50,
+      "categories": {
+        "only_gold_supported": 39,
+        "both_plausible": 9,
+        "only_distractor_supported": 0,
+        "neither_supported": 2,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 48
+    },
+    "idebate": {
+      "n": 50,
+      "categories": {
+        "only_gold_supported": 37,
+        "both_plausible": 13,
+        "only_distractor_supported": 0,
+        "neither_supported": 0,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 50
+    },
+    "aae2": {
+      "n": 100,
+      "categories": {
+        "only_gold_supported": 91,
+        "both_plausible": 3,
+        "only_distractor_supported": 4,
+        "neither_supported": 2,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 94,
+      "opposite_stance_contrast": {
+        "meaningful_contrast": 92,
+        "topic_related_not_contrast": 8,
+        "unrelated": 0,
+        "unclear": 0
+      }
+    }
+  },
+  "summary_strict_blind_items": {
+    "cded": {
+      "n": 49,
+      "categories": {
+        "only_gold_supported": 38,
+        "both_plausible": 9,
+        "only_distractor_supported": 0,
+        "neither_supported": 2,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 47
+    },
+    "idebate": {
+      "n": 49,
+      "categories": {
+        "only_gold_supported": 36,
+        "both_plausible": 13,
+        "only_distractor_supported": 0,
+        "neither_supported": 0,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 49
+    },
+    "aae2": {
+      "n": 99,
+      "categories": {
+        "only_gold_supported": 90,
+        "both_plausible": 3,
+        "only_distractor_supported": 4,
+        "neither_supported": 2,
+        "unclear": 0
+      },
+      "gold_supported_or_both": 93,
+      "opposite_stance_contrast": {
+        "meaningful_contrast": 91,
+        "topic_related_not_contrast": 8,
+        "unrelated": 0,
+        "unclear": 0
+      }
+    }
+  }
+}

@@ -40,6 +40,21 @@ class DiagnosticsTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "logits"):
             audit.probe([row] + self.rows[1:])
 
+    def test_case_labels_bind_the_correct_examples(self):
+        if not self.tex.is_file():
+            self.skipTest("Thesis source not installed")
+        text = self.tex.read_text(encoding="utf-8")
+        by = audit.index(self.data["sample"], "sample_id")
+        first, second = (r"\label{acl:case:" + key + "}" for key in ("X000015", "X000435"))
+        self.assertEqual(len(check_cases(self.cases, by, text, None)), 8)
+        for changed in (text.replace(first, ""), text.replace(first, second),
+                        text.replace(first, first + "\n" + first)):
+            with self.assertRaisesRegex(ValueError, "case labels"):
+                check_cases(self.cases, by, changed, None)
+        swapped = text.replace(first, "SWAP_CASE").replace(second, first).replace("SWAP_CASE", second)
+        with self.assertRaisesRegex(ValueError, "sentences"):
+            check_cases(self.cases, by, swapped, None)
+
     def test_text_and_selected_atom_ids_are_checked(self):
         if not self.tex.is_file():
             self.skipTest("Thesis source not installed")

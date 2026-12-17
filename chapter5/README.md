@@ -55,7 +55,7 @@ python -m chapter5.audit --tex ../chapters/learned_nli/body.tex --reference chap
 |---|---|
 | Tables 5.3, 5.10, 5.11: atom probe | 3,600 ordered pairs: 3,312 retained, 288 replaced. Each endpoint has a sentence ID, side, local atom ID, and expression and text hashes. Recompute family counts, per-seed metrics, means and sample SDs from 21,600 saved predictions (two systems, three seeds). |
 | Table 5.12: error audit | Recover the same 500 eligible seed-2026 Linker errors per split. Join judgments to selected actions for all 6,082 targets. Categories can overlap. 1,240 examples use author-reviewed judgments with identical inputs; 760 have independent AI annotation and review. |
-| Eight error cases and Figure 5.1 | Map each displayed error to its sentence pair and current audit ID. Check the printed sentences, atoms, formulae, selected links and labels. The figure is held-out SNLI item `snli:full:06777`; its training panel is illustrative. |
+| Eight error cases and Figure 5.1 | Read each case ID from `\label{acl:case:ID}` after its heading and map it to its sentence pair and audit ID. Check the printed sentences, atoms, formulae, selected links and labels. The figure is held-out SNLI item `snli:full:06777`; its training panel is illustrative. |
 | Tables 5.14, 5.15, 5.16: structure and coverage | Recompute bucketed performance, Hamming-1 gold-label coverage and workload from 34,377 held-out items and nine training histories. Unavailable translations have a separate performance bucket and are excluded from workload. |
 
 `tables.json` contains the aggregates. `errors-by-id.csv`, `targets-by-id.csv`

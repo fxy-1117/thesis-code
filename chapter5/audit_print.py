@@ -120,10 +120,12 @@ def check_cases(data, sample, body, private):
     check(len(examples) == len({x["sample_id"] for x in examples.values()}) == 8 and fig["id"] == FIG_ID, "Case inventory")
     blocks = {}
     if body is not None:
-        found = re.findall(r"\\paragraph\*\{[^{}]*\(([XAF]\d+)\)\.\}(.*?)(?=\\paragraph\*|\\subsection|\Z)",
-                           body, flags=re.S)
-        blocks = dict(found)
-        check(len(found) == len(blocks) and set(blocks) == set(examples), "Printed case IDs")
+        marker = r"\\label\{acl:case:([^{}]+)\}"
+        ids = re.findall(marker, body)
+        check(len(ids) == len(examples) and set(ids) == set(examples), "Missing, duplicate or unknown case labels")
+        pattern = r"\\paragraph\*\{[^\n]*\}\s*" + marker + r"(.*?)(?=\\paragraph\*|\\sub(?:sub)?section|\Z)"
+        blocks = dict(re.findall(pattern, body, flags=re.S))
+        check(set(blocks) == set(examples), "Each case label must follow its heading")
     for display, c in examples.items():
         r = sample[c["sample_id"]]
         check((r["example_id"], r["gold"], r["prediction"]) == (c["id"], c["gold"], c["prediction"]), display)
